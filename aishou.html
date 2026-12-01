@@ -46,13 +46,29 @@
 .draw-name { text-align: center; font-size: 16px; font-weight: bold; color: #6d3f92; margin-top: 6px;}
 .draw-msg { font-size: 14px; line-height: 1.8; background: #fdf6ff; border-radius: 12px; padding: 12px; margin-top: 10px;}
 #drawResult { display: none;}
+
+.menu-btn{display:block;width:100%;padding:18px 14px;font-size:18px;font-weight:bold;color:#fff;border:none;border-radius:16px;cursor:pointer;margin-top:10px;box-shadow:0 3px 10px rgba(180,110,200,.35);}
+.menu-btn.msg{background:linear-gradient(90deg,#e58bb1,#b06fc9);}
+.menu-btn.match{background:linear-gradient(90deg,#9b59c9,#e58bb1);}
+.menu-btn:active{transform:scale(.98);}
+.menu-desc{font-size:12.5px;color:#8a6aa8;text-align:center;margin-top:6px;line-height:1.6;}
+.back{display:block;width:100%;padding:12px;font-size:14px;font-weight:bold;color:#7b4b9e;background:#fff;border:1.5px solid #ddc4ee;border-radius:999px;cursor:pointer;margin-top:12px;}
 .err { color: #d3547a; font-size: 13px; text-align: center; min-height: 18px; margin-top: 6px; }
 </style>
 <div class="wrap">
+<div id="screen-cover">
   <h1>チャッピー＆サリーの<br>神様相性占い</h1>
   <p class="sub">✨ 神様占い ✨<br>誕生日から割り出す守り神で、ふたりの相性を診断するよ</p>
 
   <div class="card">
+<button class="menu-btn msg" id="toMsg">🔮 今日のメッセージ</button>
+<p class="menu-desc">神様カードを1枚引いて、<br>今日のひとことメッセージを受け取る</p>
+<button class="menu-btn match" id="toMatch">💞 相性占い</button>
+<p class="menu-desc">ふたりの誕生日から守り神を出して、<br>相性を診断する</p>
+</div>
+</div>
+<div id="screen-match" style="display:none;">
+<div class="card">
     <h2>あなた</h2>
     <label>お名前（任意）</label>
     <input type="text" id="nameA" placeholder="あなた">
@@ -113,8 +129,11 @@
   </div>
 
  
+<button class="back" id="backFromMatch">← 表紙にもどる</button>
+</div>
+<div id="screen-msg" style="display:none;">
 <div class="card">
-<h2>🎴 今日の1枚引き（お試し）</h2>
+<h2>🔮 今日のメッセージ</h2>
 <p style="font-size:13px; line-height:1.7; color:#6d5580;">神様カードから、今日のあなたへの1枚を引いてみよう。ひとことメッセージ付きだよ。</p>
 <button class="go" id="drawBtn" style="margin-top:10px;">1枚引く ✨</button>
 <div id="drawResult">
@@ -125,7 +144,10 @@
 </div>
 </div>
 
- <p class="foot">守り神は、生年月日の数字を1桁になるまで足して出すよ。<br>相性は『チャッピー＆サリーの神様カードブック』の相性表をもとにしています。</p>
+ <button class="back" id="backFromMsg">← 表紙にもどる</button>
+</div>
+
+<p class="foot">守り神は、生年月日の数字を1桁になるまで足して出すよ。<br>相性は『チャッピー＆サリーの神様カードブック』の相性表をもとにしています。</p>
 </div>
 
 <script>
@@ -287,6 +309,17 @@ document.getElementById("drawBtn").textContent = "もう1枚引く ✨";
 r.scrollIntoView({ behavior: "smooth", block: "center"});
 });
 
+
+function showScreen(name){
+  ["screen-cover","screen-match","screen-msg"].forEach(function(id){
+    document.getElementById(id).style.display = (id === "screen-" + name) ? "block" : "none";
+  });
+  window.scrollTo(0, 0);
+}
+document.getElementById("toMsg").addEventListener("click", function(){ showScreen("msg"); });
+document.getElementById("toMatch").addEventListener("click", function(){ showScreen("match"); });
+document.getElementById("backFromMatch").addEventListener("click", function(){ showScreen("cover"); });
+document.getElementById("backFromMsg").addEventListener("click", function(){ showScreen("cover"); });
 </script>
 
 </body>
