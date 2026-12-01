@@ -142,7 +142,25 @@
     font-size:16px; padding:13px 10px;
   }
   .btn-sub:active{background:var(--gold-soft);}
-  footer{text-align:center; color:#b3a06e; font-size:12px; margin-top:26px; line-height:1.7;}
+ 
+.pair-flex{display:flex; gap:10px; align-items:flex-start;}
+.p-card{flex:1; text-align:center;}
+.p-card img{width:100%; border-radius:12px; box-shadow:0 4px 12px rgba(59,35,88,.2);}
+.p-card.p-who{font-size:12px; color:var(--brown); font-weight:700; margin-top:8px;}
+.p-card.p-god{font-size:16px; font-weight:700; color:var(--purple); margin-top:2px;}
+.p-card.p-num{font-size:12px; color:var(--brown); margin-top:2px;}
+.p-card.p-kw{margin-top:6px;}
+.p-card.p-about{font-size:12.5px; line-height:1.75; text-align:left; margin-top:8px;}
+.pair-heart{font-size:22px; align-self:center; padding-top:56px;}
+.pair-mark{text-align:center; margin:16px 0 2px;}
+.pair-mark.mk{font-size:52px; font-weight:700; color:#D6336C; line-height:1;}
+.pair-mark.lb{font-size:16px; font-weight:700; color:var(--purple); margin-top:4px;}
+.rel-row{display:flex; gap:8px; margin:6px 0 14px;}
+.rel-pill{flex:1; text-align:center; padding:11px 2px; border:2px solid var(--gold); border-radius:999px; font-size:13.5px; background:#fff; cursor:pointer; color:var(--purple); font-family:inherit;}
+.rel-pill.on{background:var(--purple); color:#fff; border-color:var(--purple); font-weight:700;}
+.name-input{width:100%; font-size:16px; padding:11px; border:2px solid var(--gold); border-radius:10px; background:#fff; font-family:inherit; color:var(--ink); margin-bottom:10px;}
+.who-title{text-align:center; color:var(--purple); font-weight:700; margin:16px 0 8px; font-size:15px;}
+ footer{text-align:center; color:#b3a06e; font-size:12px; margin-top:26px; line-height:1.7;}
   .hidden{display:none;}
   .hero-img{width:100%; height:auto; display:block; border-radius:16px;}
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
@@ -176,6 +194,11 @@
         <p class="note">生年月日は計算にだけ使って、保存はしないよ。</p>
       </div>
     </div>
+ <div class="card-frame">
+<p class="genre-title">💞 ふたりの相性占い</p>
+<p class="lead">アプリ限定の相性占いだよ。<br>ふたりの誕生日から守り神を出して、<br>相性とメッセージをたっぷりお届けします。</p>
+<button class="btn btn-guardian" id="btn-to-match">相性を占う</button>
+</div>
   </section>
 
   <!-- 引いているところ -->
@@ -221,13 +244,88 @@
     </div>
   </section>
 
-  <footer>チャッピー＆サリーの神様カード｜神様占い<br>チャッピー＆サリーとミカド＆メルが44柱の神様に大変身！</footer>
+  <!-- 相性占い -->
+<section id="screen-match" class="hidden">
+<header>
+<p class="app-title" style="font-size:23px;">💞 ふたりの相性占い</p>
+<p class="app-sub">ふたりの守り神で相性を診断するよ</p>
+</header>
+<div class="card-frame">
+<p class="who-title">あなた</p>
+<input class="name-input" id="m-name-a" type="text" placeholder="お名前（任意）">
+<div class="bd-row">
+<select id="m-y-a" aria-label="あなたの生まれた年"></select><span>年</span>
+<select id="m-m-a" aria-label="あなたの生まれた月"></select><span>月</span>
+<select id="m-d-a" aria-label="あなたの生まれた日"></select><span>日</span>
+</div>
+<p class="who-title">お相手</p>
+<input class="name-input" id="m-name-b" type="text" placeholder="お名前（任意）">
+<div class="bd-row">
+<select id="m-y-b" aria-label="お相手の生まれた年"></select><span>年</span>
+<select id="m-m-b" aria-label="お相手の生まれた月"></select><span>月</span>
+<select id="m-d-b" aria-label="お相手の生まれた日"></select><span>日</span>
+</div>
+<p class="who-title">ふたりの関係は？</p>
+<div class="rel-row" id="m-rel-row">
+<button class="rel-pill on" data-rel="love">💗 恋愛</button>
+<button class="rel-pill" data-rel="partner">💑 パートナー</button>
+<button class="rel-pill" data-rel="business">💼 ビジネス</button>
+</div>
+<button class="btn btn-main" id="btn-match-go">相性を占う ✨</button>
+<p class="note">生年月日は計算にだけ使って、保存はしないよ。</p>
+</div>
+
+<div class="card-frame hidden" id="match-result">
+<p class="result-head">ふたりの守り神は…</p>
+<div class="pair-flex">
+<div class="p-card">
+<img id="m-img-a" alt="あなたの守り神カード">
+<div class="p-who" id="m-who-a"></div>
+<div class="p-god" id="m-god-a"></div>
+<div class="p-num" id="m-num-a"></div>
+<div class="p-kw kw-row" id="m-kw-a" style="margin:6px 0 0;"></div>
+<p class="p-about" id="m-about-a"></p>
+</div>
+<div class="pair-heart">💞</div>
+<div class="p-card">
+<img id="m-img-b" alt="お相手の守り神カード">
+<div class="p-who" id="m-who-b"></div>
+<div class="p-god" id="m-god-b"></div>
+<div class="p-num" id="m-num-b"></div>
+<div class="p-kw kw-row" id="m-kw-b" style="margin:6px 0 0;"></div>
+<p class="p-about" id="m-about-b"></p>
+</div>
+</div>
+<div class="pair-mark">
+<div class="mk" id="m-mark"></div>
+<div class="lb" id="m-mark-label"></div>
+</div>
+<div class="msg-box">
+<div class="msg-label">💞 ふたりの相性</div>
+<div id="m-comment"></div>
+</div>
+<div class="about-box">
+<div class="msg-label">💌 関係のメッセージ</div>
+<div id="m-rel-msg"></div>
+</div>
+<div class="act-box">
+<div class="msg-label">🍀 ふたりへのアドバイス</div>
+<div id="m-advice"></div>
+</div>
+<div class="btn-row">
+<button class="btn btn-sub" id="btn-match-again">条件を変えて占う</button>
+<button class="btn btn-sub" id="btn-match-home">ホームへ戻る</button>
+</div>
+</div>
+</section>
+
+ <footer>チャッピー＆サリーの神様カード｜神様占い<br>チャッピー＆サリーとミカド＆メルが44柱の神様に大変身！</footer>
 </div>
 
 <script src="data.js"></script>
 <script>
   const $ = id => document.getElementById(id);
-  const screens = { home: $("screen-home"), draw: $("screen-draw"), result: $("screen-result") };
+  const screens = { home: $("screen-home"), draw: $("screen-draw"), result: $("screen-result"), match: $("screen-match")};
   function show(name){
     for (const k in screens) screens[k].classList.toggle("hidden", k !== name);
     window.scrollTo({ top: 0 });
@@ -367,6 +465,69 @@
     show("draw");
     setTimeout(() => showResult(g), 1000);
   });
+ const PAIRS = {"1-2": {"mark": "○", "base": "光と結び。明るく照らす力と、縁をつなぐ力が合わさって、周りの人まで幸せにする二人だよ。", "rel": ["照らす人と結ぶ人。出会いが自然と深まっていく、温かい関係だよ。", "気持ちを明るく保ちながら、縁を丁寧に育てていける相方だよ。", "人脈が広がる組み合わせ。紹介が紹介を呼ぶ、縁の仕事に向いてるよ。"]}, "1-3": {"mark": "◎", "base": "岩戸の前で踊って、太陽を呼び戻した仲。光と笑いの最強コンビだよ。", "rel": ["明るくて笑いの絶えない関係。落ち込んだ時も、二人ならすぐ元気になれるよ。", "気持ちが沈んだ時に、自然と引き上げ合える相方同士だよ。", "場を明るくする力は最強クラス。イベントや発信の仕事で輝く組み合わせだよ。"]}, "1-4": {"mark": "△", "base": "国譲りの昔話がある二人。時間をかけて信頼を育ててきた仲だよ。", "rel": ["ゆっくり時間をかけて分かり合う二人。焦らない関係が、深い絆になるよ。", "遠慮しすぎに注意。思ったことは、早めに伝え合うのがコツだよ。", "進め方の違いは、話し合いの場を先に作ることで力に変わるよ。"]}, "1-5": {"mark": "◎", "base": "嵐の弟と太陽の姉さん。正反対でも分かり合える姉弟コンビだよ。", "rel": ["正反対だからこそ、お互いの知らない世界を見せ合える関係だよ。", "勢いと安定のバランスが絶妙。頼り頼られのいい相方だよ。", "攻めと守りの両方がそろったタッグ。大きな挑戦に向いてるよ。"]}, "1-6": {"mark": "◎", "base": "太陽の光を浴びて、花は咲く。光と花の、明るいコンビだよ。", "rel": ["光に照らされて花が開くみたいに、一緒にいると自分らしく輝けるよ。", "相手の良いところを引き出し合える、温かい相方だよ。", "見た目の華やかさと信頼感がそろって、人の目を引く仕事ができるよ。"]}, "1-7": {"mark": "◎", "base": "岩戸作戦を考えた知恵の神。太陽と知恵の名コンビだよ。", "rel": ["明るさと考えの深さが合わさって、話していて飽きない関係だよ。", "困った時に名案をくれる、頼れる相方同士だよ。", "アイデアに裏付けがある組み合わせ。企画の仕事で力を発揮するよ。"]}, "1-8": {"mark": "○", "base": "太陽と福の神。明るさと豊かさが合わさって、一緒にいると運気が上がる組み合わせだよ。", "rel": ["一緒にいると明るくて豊かな気持ちになる、ほのぼのした関係だよ。", "笑顔で支え合える相方。暮らしのことも楽しんで決めていけるよ。", "運気と実りの両方が味方。商売の相方として心強い組み合わせだよ。"]}, "1-9": {"mark": "○", "base": "光と深い愛。照らす力と包む力が合わさって、安心感のある二人だよ。", "rel": ["明るく照らす愛と、深く包む愛。安心して甘えられる関係だよ。", "お互いの心を大切にできる、やさしい相方同士だよ。", "信頼が伝わる組み合わせ。人の心に寄り添う仕事に向いてるよ。"]}, "2-3": {"mark": "○", "base": "結びと笑い。場を和ませながら、縁を深めていける二人だよ。", "rel": ["笑いのある出会いが、自然と深い縁に育っていくよ。", "場を和ませる力同士。周りの人まで仲良くできる相方だよ。", "人と人をつなぐ仕事で輝く二人。紹介や仲介が得意だよ。"]}, "2-4": {"mark": "◎", "base": "どちらも「結ぶ」力の神様。ご縁結びの最強タッグだよ。", "rel": ["ご縁の神様同士。出会いそのものが祝福されているような関係だよ。", "縁を大切にする気持ちが同じ。長く続く信頼の相方だよ。", "人脈作りの最強タッグ。つながりが次の仕事を運んでくるよ。"]}, "2-5": {"mark": "×", "base": "結ぶ力と、自由にほどけていく力。正反対だからこそ、刺激的で新しい発見があるよ。", "rel": ["縛りたい気持ちと自由でいたい気持ち。違いを認め合うのが鍵だよ。", "距離感のすり合わせが大事。約束はゆるめに決めるのがコツだよ。", "型にはまらない発想が生まれる組み合わせ。新規の挑戦に向いてるよ。"]}, "2-6": {"mark": "○", "base": "結びと美しさ。やさしい気持ちが花ひらく、穏やかな組み合わせだよ。", "rel": ["やさしい気持ちが花ひらくような、穏やかで温かい関係だよ。", "相手の心をそっと結ぶ相方。安心感のある二人だよ。", "美しさと縁の両方を届けられる、贈り物や記念の仕事に向いてるよ。"]}, "2-7": {"mark": "○", "base": "結びと知恵。話を聞く力と考える力が合わさって、問題をほぐしていける二人だよ。", "rel": ["言葉を丁寧に交わす二人。話すほどに分かり合える関係だよ。", "聞く力と考える力で、問題をほぐしていける相方だよ。", "相談役として頼られる組み合わせ。調整の仕事が得意だよ。"]}, "2-8": {"mark": "○", "base": "結びと豊かさ。人との縁が、福を運んでくる組み合わせだよ。", "rel": ["人との縁が福を運ぶように、出会いが幸せを広げていく関係だよ。", "暮らしを豊かに育てていける、実りある相方同士だよ。", "ご縁がそのまま商売につながる、ありがたい組み合わせだよ。"]}, "2-9": {"mark": "○", "base": "結びと深い愛。お互いを大切にする気持ちが、絆を深めていくよ。", "rel": ["大切に思う気持ちが絆を深める、しっとり温かい関係だよ。", "心の結びつきが強い相方。支え合いの気持ちが自然と湧くよ。", "信頼で結ばれた関係は長続き。長く付き合う仕事に向いてるよ。"]}, "3-4": {"mark": "○", "base": "笑いと縁結び。明るい空気が、いいご縁を引き寄せる二人だよ。", "rel": ["明るい空気がいいご縁を引き寄せる、にぎやかで楽しい関係だよ。", "笑顔で縁を育てる相方。一緒にいると周りも明るくなるよ。", "場を盛り上げながら人をつなげる、イベント向きの二人だよ。"]}, "3-5": {"mark": "○", "base": "笑いと嵐の力。にぎやかで退屈しない、元気いっぱいの組み合わせだよ。", "rel": ["にぎやかで退屈しない関係。ドキドキも笑いも多い二人だよ。", "元気が有り余る相方同士。勢いを笑いに変えていけるよ。", "話題作りはお手のもの。発信や宣伝で目立つ組み合わせだよ。"]}, "3-6": {"mark": "◎", "base": "舞と花、笑顔と美しさ。華やかな仲良しコンビだよ。", "rel": ["華やかで笑顔の絶えない関係。一緒にいるだけで場が明るくなるよ。", "美しいものを一緒に楽しめる、感性の合う相方だよ。", "見せる仕事で最強の二人。写真や映像、舞台の分野で輝くよ。"]}, "3-7": {"mark": "◎", "base": "岩戸作戦の、作戦役と実行役。知恵と笑いで世界を明るくした二人だよ。", "rel": ["頭のいい作戦と、笑いの実行力。息の合った関係だよ。", "考える人と動かす人。役割が自然に分かれる相方同士だよ。", "企画と実行がそろったタッグ。仕掛ける仕事に向いてるよ。"]}, "3-8": {"mark": "○", "base": "笑いと福。笑顔が福を呼ぶ、そのままの二人だよ。", "rel": ["笑顔が福を呼ぶ、そのままの二人。ほがらかで温かい関係だよ。", "笑いの絶えない相方。暮らしも明るく回っていくよ。", "笑顔が商売の味方。接客や販売で力を発揮する組み合わせだよ。"]}, "3-9": {"mark": "○", "base": "笑いと深い愛。明るさと優しさで、周りをほっとさせる二人だよ。", "rel": ["明るさと優しさで、周りをほっとさせる二人。安心感のある関係だよ。", "心を軽くしてくれる相方。弱った時にそっと寄り添えるよ。", "人を癒す仕事に向いた組み合わせ。温かさが信頼になるよ。"]}, "4-5": {"mark": "○", "base": "出雲で深くつながる二人。やさしさと勢いが合わさると、大きなことができるよ。", "rel": ["やさしさと勢いが合わさって、大きな愛を育てていける関係だよ。", "深い縁で結ばれた相方。ここぞの時に力を合わせられるよ。", "スケールの大きなことができる二人。地域や人をつなぐ仕事に向いてるよ。"]}, "4-6": {"mark": "○", "base": "縁結びと花。大切な人との縁が、花のように開いていく組み合わせだよ。", "rel": ["大切な人との縁が、花のように開いていく組み合わせだよ。", "相手の魅力を引き出す相方。やさしさで包める二人だよ。", "記念日や贈り物の仕事に強い、縁と美しさのタッグだよ。"]}, "4-7": {"mark": "○", "base": "縁と知恵。人とのつながりを、知恵で上手に育てていける二人だよ。", "rel": ["人とのつながりを大切にする二人。穏やかで深い関係を育てるよ。", "知恵で縁を育てていける相方。相談し合える関係だよ。", "人脈と知恵の両方が武器。長く続く関係作りが得意だよ。"]}, "4-8": {"mark": "◎", "base": "「大国」と「大黒」、名前のルーツも同じといわれる深いご縁だよ。", "rel": ["名前のルーツが同じという深いご縁。ほのぼのと温かい関係だよ。", "やさしさと福が合わさる相方。暮らしを豊かに育てていけるよ。", "福を呼ぶ最強の組み合わせ。商売繁盛の看板タッグだよ。"]}, "4-9": {"mark": "○", "base": "慈しみと深い愛。やさしさ同士が支え合う、温かい組み合わせだよ。", "rel": ["やさしさ同士が支え合う、温かくて深い愛の関係だよ。", "相手の心に寄り添える相方。安心して弱さも見せ合えるよ。", "人の心を癒す仕事に向いた二人。信頼が長く続くよ。"]}, "5-6": {"mark": "×", "base": "嵐の自由さと、花の儚さ。正反対の二人だからこそ、相手の世界がまぶしく見えるよ。", "rel": ["感情が大きく揺れる関係。ケンカのあとの仲直りが、絆を深めてくれるよ。", "ペースの違いに注意。勢いに任せず、約束ごとは先に決めておこう。", "衝突を恐れず意見を出し合えると、強いチームになるよ。"]}, "5-7": {"mark": "◎", "base": "知恵と行動力が出会うと、止まっていたことが動き出すよ。", "rel": ["考える人と動く人。止まっていた気持ちが動き出す関係だよ。", "作戦と実行がそろった相方。困りごとを一緒に突破できるよ。", "決断と行動が速いタッグ。勝負どころに強い組み合わせだよ。"]}, "5-8": {"mark": "△", "base": "嵐の変化と大地の安定。ペースが違うから、ゆっくり歩幅を合わせてね。", "rel": ["ペースの違いを楽しめるかが鍵。ゆっくり歩幅を合わせてね。", "勢いと安定、どちらも大事にできると強い相方になるよ。", "進め方の違いは、役割分担を決めることで力に変わるよ。"]}, "5-9": {"mark": "○", "base": "嵐と深い愛。強い気持ち同士がぶつかっても、最後は分かり合える二人だよ。", "rel": ["強い気持ち同士。ぶつかっても最後は分かり合える、深い関係だよ。", "情の深い相方同士。守りたいものが同じ二人だよ。", "情熱で押し切る力がある組み合わせ。困難な仕事に向いてるよ。"]}, "6-7": {"mark": "△", "base": "感じる心と考える頭。大切にしたいものが違うから、対話が大事だよ。", "rel": ["大切にしたいものが違う二人。気持ちを言葉にする対話が大事だよ。", "感性と理性のバランスを取るのがコツ。違いを面白がってね。", "意見が分かれたら、目的を先に共有するとうまくいくよ。"]}, "6-8": {"mark": "◎", "base": "咲く力と実らせる力。愛も豊かさも花開くコンビだよ。", "rel": ["愛も豊かさも花開く、恵まれた二人。笑顔が似合う関係だよ。", "心と暮らしの両方を豊かにできる相方同士だよ。", "美しさと実りのタッグ。贈り物や記念品の仕事で輝くよ。"]}, "6-9": {"mark": "◎", "base": "深い愛と母性で心を包む、女神同士のコンビだよ。", "rel": ["深い愛と母性で包み合う、やさしさに満ちた関係だよ。", "心を守り合える相方。弱っている時にこそ力を発揮するよ。", "癒しと美しさの仕事に向いた二人。温かい信頼が生まれるよ。"]}, "7-8": {"mark": "◎", "base": "福の神と知恵の神。いいアイデアが、実りにつながるよ。", "rel": ["いいアイデアが実りにつながる二人。将来の話が楽しい関係だよ。", "考える力と実らせる力。暮らしを上手に回せる相方だよ。", "企画が利益につながる組み合わせ。商売のセンスが光るよ。"]}, "7-9": {"mark": "○", "base": "知恵と深い愛。頭と心の両方で支え合える、頼もしい組み合わせだよ。", "rel": ["頭と心の両方で支え合える、頼もしい関係だよ。", "相談相手としても、心の支えとしても頼れる相方だよ。", "知恵と信頼で選ばれる二人。相談やカウンセリングの仕事に向いてるよ。"]}, "8-9": {"mark": "○", "base": "豊かさと深い愛。心の豊かさも、暮らしの豊かさも育つ、恵まれた二人だよ。", "rel": ["心の豊かさも暮らしの豊かさも育つ、恵まれた関係だよ。", "愛と実りの両方を大切にできる、温かい相方同士だよ。", "豊かさと信頼が循環する組み合わせ。長く続く商売に向いてるよ。"]}, "1-1": {"mark": "◎", "base": "太陽が二つ。明るさも照らす力も二倍で、周りまでぱっと明るくなる二人だよ。主役が二人になるから、譲り合いが合言葉だね。", "rel": ["明るくて華やかな二人。お互いを照らし合って、一緒にいると自信が湧いてくるよ。", "頼れる者同士。決める人が二人いるから、役割分担を決めておくと安心だよ。", "発信力と信頼感は抜群。人前に出る仕事で、堂々と輝ける組み合わせだよ。"]}, "2-2": {"mark": "◎", "base": "結ぶ力が二倍。聞き上手同士で、どんな心のもつれもほどいていける二人だよ。遠慮しすぎて、本音を伝えるのが遅くならないようにね。", "rel": ["言葉を丁寧に交わす、穏やかで深い関係。急がずに心を結んでいけるよ。", "和ませ役が二人。ケンカになっても、話し合いで丸く収められる相方だよ。", "調整と仲介のプロ同士。人と人をつなぐ仕事で、静かに信頼を集めるよ。"]}, "3-3": {"mark": "◎", "base": "笑いが二倍、楽しさも二倍。一緒にいるだけで場がぱっと明るくなる、最強のムードメーカーコンビだよ。", "rel": ["笑いの絶えない関係。ふざけ合えるのが、二人の何よりの愛情表現だよ。", "落ち込んだ時も引き上げ合える相方。楽しむことを忘れない二人だよ。", "場を明るくする力は最強クラス。イベントや発信、接客の仕事で輝くよ。"]}, "4-4": {"mark": "◎", "base": "やさしさと縁結びの力が二倍。人を大切にする気持ちが同じで、深い信頼で結ばれた二人だよ。頼られすぎて抱え込みすぎないようにね。", "rel": ["お互いを思いやる、温かくて深い愛。ゆっくり育てるほど絆が強くなるよ。", "頼られ上手が二人。弱さも見せ合える、安心感のある相方同士だよ。", "人脈と信頼が最大の武器。地域や人をつなぐ仕事で長く愛されるよ。"]}, "5-5": {"mark": "◎", "base": "嵐が二つ、勢いも情熱も二倍。止まらないエネルギーで、大きなことを成し遂げる二人だよ。ぶつかる時は、休戦の合図を決めておこう。", "rel": ["情熱的でドラマチックな関係。ケンカしても仲直りは早い、熱い二人だよ。", "行動力の塊同士。勢い任せにならないよう、ブレーキ役も大事にしてね。", "決断と突破力は随一。新しい挑戦や勝負どころで力を発揮するタッグだよ。"]}, "6-6": {"mark": "◎", "base": "花が二輪、美しさと感じる心が二倍。感性がぴったり合う、華やかで繊細な二人だよ。気持ちが沈む時は、そっと寄り添ってね。", "rel": ["美しい時間を一緒に楽しめる関係。ロマンチックな演出が二人の愛を育てるよ。", "感性の合う相方同士。言葉にしなくても気持ちが伝わる二人だよ。", "見せる美しさは抜群。写真や映像、贈り物の仕事で人の心をつかむよ。"]}, "7-7": {"mark": "◎", "base": "知恵が二倍。考える力同士で、どんな難題にも作戦を立てられる二人だよ。考えすぎて、動けなくならないようにね。", "rel": ["会話が何より楽しい関係。知的な刺激が、愛を深めていくよ。", "相談し合える最強の頭脳コンビ。困った時ほど、二人の知恵が光るよ。", "企画と分析のプロ同士。計画を立てる仕事で、確実に成果を出すよ。"]}, "8-8": {"mark": "◎", "base": "福が二倍、実りも二倍。笑顔と豊かさを引き寄せる、ほのぼの最強の二人だよ。のんびりしすぎたら、声をかけ合ってね。", "rel": ["ほのぼの温かい関係。一緒にごはんを食べる時間が、二人の幸せの源だよ。", "暮らしを豊かに育てる相方同士。無理なく長く続く信頼の二人だよ。", "商売繁盛の看板が二つ。実りと運気を呼ぶ、ありがたい組み合わせだよ。"]}, "9-9": {"mark": "◎", "base": "深い愛が二倍。包み込む力が重なって、どんな心の傷も癒していける二人だよ。相手を優先しすぎて、自分を後回しにしないでね。", "rel": ["深く慈しみ合う関係。言葉がなくても通じ合える、魂の相方だよ。", "心の支え合いは随一。弱っている時にこそ、二人の絆が光るよ。", "癒しと信頼の仕事に向いた二人。人の心に寄り添う分野で選ばれるよ。"]}};
+ const PAIR_LABELS = {"◎": "とても相性がいい", "○": "相性がいい", "△": "ゆっくり育てたい相性", "×": "正反対だからこそ刺激的"};
+ const PAIR_CLOSING = {"love": {"◎": "この気持ち、大切に育ててね。ふたりの時間そのものが開運だよ。", "○": "焦らなくて大丈夫。笑顔でいる時間が、距離を縮めてくれるよ。", "△": "ペースの違いは悪くないよ。言葉で伝えることを大切にね。", "×": "ドキドキは刺激の証拠。相手の世界をのぞく気持ちでいると、発見がいっぱいだよ。"}, "partner": {"◎": "気持ちを伝え合うほど、絆が深まる組み合わせ。記念日や小さな約束を大切にね。", "○": "思いやりの積み重ねが効く二人。「ありがとう」を言葉にすると、もっと温かくなるよ。", "△": "すれ違いは、話し合いのサイン。短くても、顔を見て話す時間を作ってね。", "×": "違いが多い分、補い合える二人。役割を分けると、うまく回り出すよ。"}, "business": {"◎": "役割分担が決まれば最強タッグ。目標を言葉にして共有するのがコツだよ。", "○": "信頼をコツコツ積める二人。小さな報告・連絡が、大きな安心につながるよ。", "△": "得意分野が違う二人。最初に「誰が何をするか」を決めると、スムーズだよ。", "×": "ぶつかるのは真剣な証拠。数字と期限で話すと、感情の衝突が減るよ。"}};
+
+// ふたりの相性占い（アプリ限定）
+let matchRel = "love";
+function fillBd(yId, mId, dId){
+const y = $(yId), m = $(mId), d = $(dId);
+y.innerHTML = '<option value="">----</option>' + Array.from({length: 92}, (_, i) => 2026 - i).map(v => `<option value="${v}">${v}</option>`).join("");
+m.innerHTML = '<option value="">--</option>' + Array.from({length: 12}, (_, i) => i + 1).map(v => `<option value="${v}">${v}</option>`).join("");
+d.innerHTML = '<option value="">--</option>' + Array.from({length: 31}, (_, i) => i + 1).map(v => `<option value="${v}">${v}</option>`).join("");
+}
+fillBd("m-y-a", "m-m-a", "m-d-a");
+fillBd("m-y-b", "m-m-b", "m-d-b");
+$("m-rel-row").querySelectorAll(".rel-pill").forEach(p => {
+p.addEventListener("click", () => {
+$("m-rel-row").querySelectorAll(".rel-pill").forEach(x => x.classList.remove("on"));
+p.classList.add("on");
+matchRel = p.dataset.rel;
+});
+});
+$("btn-to-match").addEventListener("click", () => show("match"));
+$("btn-match-home").addEventListener("click", () => show("home"));
+$("btn-match-again").addEventListener("click", () => {
+$("match-result").classList.add("hidden");
+window.scrollTo({ top: 0});
+});
+function readBd(yId, mId, dId){
+const y = Number($(yId).value), m = Number($(mId).value), d = Number($(dId).value);
+if (!y ||!m ||!d) return null;
+const dt = new Date(y, m - 1, d);
+if (dt.getFullYear()!== y || dt.getMonth()!== m - 1 || dt.getDate()!== d) return null;
+return lifePath(y, m, d);
+}
+$("btn-match-go").addEventListener("click", () => {
+const nA = readBd("m-y-a", "m-m-a", "m-d-a");
+const nB = readBd("m-y-b", "m-m-b", "m-d-b");
+if (nA === null || nB === null) { alert("ふたりの生年月日をぜんぶ選んでね"); return;}
+const gA = GODS.find(x => x.num === GUARDIANS[nA]);
+const gB = GODS.find(x => x.num === GUARDIANS[nB]);
+const nameA = $("m-name-a").value.trim() || "あなた";
+const nameB = $("m-name-b").value.trim() || "お相手";
+const fill = (who, img, god, num, kw, about, name, n, g) => {
+$(img).src = g.img; $(img).alt = `${g.name}のカード`;
+$(who).textContent = name;
+$(god).textContent = g.name;
+$(num).textContent = `数字は${NUM_INFO[n]}`;
+$(kw).innerHTML = g.kw.map(k => `<span class="kw">${k}</span>`).join("");
+$(about).textContent = g.about;
+};
+fill("m-who-a", "m-img-a", "m-god-a", "m-num-a", "m-kw-a", "m-about-a", nameA, nA, gA);
+fill("m-who-b", "m-img-b", "m-god-b", "m-num-b", "m-kw-b", "m-about-b", nameB, nB, gB);
+const key = Math.min(nA, nB) + "-" + Math.max(nA, nB);
+const pair = PAIRS[key];
+$("m-mark").textContent = pair.mark;
+$("m-mark-label").textContent = PAIR_LABELS[pair.mark];
+$("m-comment").textContent = pair.base;
+const relIdx = { love: 0, partner: 1, business: 2}[matchRel];
+$("m-rel-msg").textContent = pair.rel[relIdx];
+$("m-advice").textContent = PAIR_CLOSING[matchRel][pair.mark];
+$("match-result").classList.remove("hidden");
+setTimeout(() => $("match-result").scrollIntoView({ behavior: "smooth", block: "start"}), 60);
+});
   // プレビュー用: ?god=番号 でその神様の結果を直接表示
   const q = new URLSearchParams(location.search).get("god");
   if (q) { const g = GODS.find(x => x.num === Number(q)); if (g) showResult(g); }

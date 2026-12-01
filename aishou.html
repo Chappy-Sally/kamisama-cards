@@ -41,7 +41,12 @@
   .links .book { background: #fff3d6; color: #8a6414; border: 1.5px solid #f0d48a; }
   .links .app { background: #e9f7ee; color: #2e7d4f; border: 1.5px solid #a9d8ba; }
   .foot { text-align: center; font-size: 11px; color: #bfa8cf; margin-top: 16px; line-height: 1.7; }
-  .err { color: #d3547a; font-size: 13px; text-align: center; min-height: 18px; margin-top: 6px; }
+  
+.draw-img { width: 62%; max-width: 230px; border-radius: 14px; border: 3px solid #e3c8f5; box-shadow: 0 4px 14px rgba(150,100,180,.25); display: block; margin: 8px auto;}
+.draw-name { text-align: center; font-size: 16px; font-weight: bold; color: #6d3f92; margin-top: 6px;}
+.draw-msg { font-size: 14px; line-height: 1.8; background: #fdf6ff; border-radius: 12px; padding: 12px; margin-top: 10px;}
+#drawResult { display: none;}
+.err { color: #d3547a; font-size: 13px; text-align: center; min-height: 18px; margin-top: 6px; }
 </style>
 <div class="wrap">
   <h1>チャッピー＆サリーの<br>神様相性占い</h1>
@@ -107,7 +112,20 @@
     </div>
   </div>
 
-  <p class="foot">守り神は、生年月日の数字を1桁になるまで足して出すよ。<br>相性は『チャッピー＆サリーの神様カードブック』の相性表をもとにしています。</p>
+ 
+<div class="card">
+<h2>🎴 今日の1枚引き（お試し）</h2>
+<p style="font-size:13px; line-height:1.7; color:#6d5580;">神様カードから、今日のあなたへの1枚を引いてみよう。ひとことメッセージ付きだよ。</p>
+<button class="go" id="drawBtn" style="margin-top:10px;">1枚引く ✨</button>
+<div id="drawResult">
+<img class="draw-img" id="drawImg" alt="引いた神様カード">
+<div class="draw-name" id="drawName"></div>
+<div class="draw-msg" id="drawMsg"></div>
+<p style="font-size:11.5px; color:#a07bb8; line-height:1.7; margin-top:10px;">※お試し版は、ひとことメッセージだけだよ。44柱の神様カードアプリ（有料）では、ジャンル引きやラッキーカラー＆アイテム、相性占いも楽しめます。</p>
+</div>
+</div>
+
+ <p class="foot">守り神は、生年月日の数字を1桁になるまで足して出すよ。<br>相性は『チャッピー＆サリーの神様カードブック』の相性表をもとにしています。</p>
 </div>
 
 <script>
@@ -252,6 +270,23 @@ function runDiagnosis(){
   r.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 document.getElementById("goBtn").addEventListener("click", runDiagnosis);
+var DRAW_CARDS = [{"n": 1, "name": "アフロディーテ", "msg": "「大好きな気持ちは、隠さなくて大丈夫。あなたの笑顔が、いちばんの魅力だよ。」"}, {"n": 2, "name": "木花咲耶姫", "msg": "「あなたのまごころは、ちゃんと届いているよ。桜のように、あなたの花も咲くからね。」"}, {"n": 3, "name": "櫛名田姫", "msg": "「守りたい人がいるって、しあわせなこと。あなたのやさしさが、愛を育てていくよ。」"}, {"n": 4, "name": "玉依媛命", "msg": "「縁は、思いがけないところからやってくるよ。心を清らかにして、待っていてね。」"}, {"n": 5, "name": "イシス", "msg": "「あきらめない愛は、いちばん強い魔法だよ。あなたの想いは、ちゃんと届いているからね。」"}, {"n": 6, "name": "大黒天", "msg": "「豊かさは、笑顔のところに集まってくるよ。今日もにっこり、いいことありそうだね。」"}, {"n": 7, "name": "恵比寿", "msg": "「にっこり笑顔が、福の入口だよ。今日も元気に、『いらっしゃい』の心でいこう。」"}, {"n": 8, "name": "ラクシュミー", "msg": "「豊かさは、美しい心のところにやってくるよ。今日も蓮の花のように、清らかに咲こう。」"}, {"n": 9, "name": "ガネーシャ", "msg": "「新しい一歩は、ぼくが応援するよ。つまずいても大丈夫、道は開けるからね。」"}, {"n": 10, "name": "宇迦之御魂命", "msg": "「毎日のごはんが、豊かさの始まりだよ。今日も一口を大切に味わってね。」"}, {"n": 11, "name": "アバンダンティア", "msg": "「豊かさは、もうあなたの周りにあふれているよ。気づいて、受け取ってね。」"}, {"n": 12, "name": "須佐之男命", "msg": "「嵐の力で、モヤモヤを吹き飛ばそう。あなたの勇気が、道を切り開くよ。」"}, {"n": 13, "name": "日本武尊", "msg": "「困難は、乗り越えるたびに力になるよ。あなたの挑戦を応援しているよ。」"}, {"n": 14, "name": "猿田彦", "msg": "「迷ったら、まず一歩。ぼくが道を照らすから、安心して進んでね。」"}, {"n": 15, "name": "トール", "msg": "「力は、守るために使うものだよ。あなたの大切なものを、堂々と守ってね。」"}, {"n": 16, "name": "ホルス", "msg": "「空からずっと見守っているよ。広い視野で見れば、答えは見えてくるはず。」"}, {"n": 17, "name": "高龗神", "msg": "「心のモヤモヤは、水に流していいんだよ。新しい雨が、あなたを潤すからね。」"}, {"n": 18, "name": "白山姫", "msg": "「清らかな水のように、すっと心を整えて。あなたの縁は、静かに結ばれていくよ。」"}, {"n": 19, "name": "大国主命", "msg": "「やさしさは、めぐりめぐって返ってくるよ。あなたの親切は、無駄にならないからね。」"}, {"n": 20, "name": "アヌビス", "msg": "「終わりは、新しい始まりの入口だよ。静かに見守っているから、安心して進んでね。」"}, {"n": 21, "name": "伊邪那美命", "msg": "「生まれて、めぐって、また始まる。あなたの命の時間を、大切に味わってね。」"}, {"n": 22, "name": "月読尊", "msg": "「満ちては欠ける月のように、休む時間も大切だよ。今夜は静かに、自分を癒やしてね。」"}, {"n": 23, "name": "天照大神", "msg": "「あなたの光は、誰かを照らしているよ。堂々と、太陽のように輝いてね。」"}, {"n": 24, "name": "思兼神", "msg": "「焦らなくて大丈夫。静かに考えれば、名案は浮かんでくるよ。」"}, {"n": 26, "name": "ロノ", "msg": "「平和な心に、恵みは集まるよ。実りの季節は、もうすぐそこだよ。」"}, {"n": 27, "name": "福禄寿", "msg": "「福も禄も寿も、笑顔の人に集まるよ。今日も元気にいこう。」"}, {"n": 28, "name": "寿老人", "msg": "「ゆっくり長く楽しむのが、いちばんの贅沢だよ。今日もマイペースでいこう。」"}, {"n": 29, "name": "布袋", "msg": "「笑う門には福来たる、だよ。笑顔の多い日を、増やしていこう。」"}, {"n": 30, "name": "弁財天", "msg": "「あなたの言葉と感性が、宝物だよ。好きな音に、心を澄ませてね。」"}, {"n": 31, "name": "フォルトゥーナ", "msg": "「幸運の輪は、今も回っているよ。あなたの番が来たら、笑顔でつかんでね。」"}, {"n": 32, "name": "天之鈿女命", "msg": "「笑いは最強の開運アクションだよ。今日もあなたの笑顔で、場を明るくしてね。」"}, {"n": 33, "name": "毘沙門天", "msg": "「大切なものは、ぼくが守るよ。あなたは安心して、前に進んでね。」"}, {"n": 34, "name": "ゼウス", "msg": "「正しいと思うことを、堂々と。空の上から、あなたの決断を見守っているよ。」"}, {"n": 35, "name": "オーディン", "msg": "「知りたいという気持ちが、力になるよ。学び続けるあなたを、応援しているよ。」"}, {"n": 36, "name": "バステト", "msg": "「あなたの居場所は、あなたが守っていいんだよ。安心できる空間を、大切にしてね。」"}, {"n": 37, "name": "伊邪那岐尊", "msg": "「始まりの一歩は、ぼくが見守っているよ。清らかな心で、スタートしよう。」"}, {"n": 38, "name": "邇邇芸命", "msg": "「新しい土地でも、花は咲かせられるよ。あなたの始まりを、応援しているよ。」"}, {"n": 39, "name": "市寸島比売命", "msg": "「波のように、しなやかに進んでね。あなたの道の安全を、見守っているよ。」"}, {"n": 40, "name": "菊理媛神", "msg": "「結ぶ力は、聞く力から生まれるよ。相手の言葉に、耳を澄ませてね。」"}, {"n": 41, "name": "ペレ", "msg": "「あなたの情熱が、新しい大地を作るよ。燃える気持ちを、大切にしてね。」"}, {"n": 42, "name": "ラー", "msg": "「どんな夜のあとも、朝は来るよ。今日も新しいあなたで、昇っていこう。」"}];
+
+var lastDraw = -1;
+document.getElementById("drawBtn").addEventListener("click", function(){
+var pick;
+do { pick = DRAW_CARDS[Math.floor(Math.random() * DRAW_CARDS.length)];}
+while (DRAW_CARDS.length > 1 && pick.n === lastDraw);
+lastDraw = pick.n;
+document.getElementById("drawImg").src = imgUrl(pick.n);
+document.getElementById("drawName").textContent = pick.name;
+document.getElementById("drawMsg").textContent = pick.msg;
+var r = document.getElementById("drawResult");
+r.style.display = "block";
+document.getElementById("drawBtn").textContent = "もう1枚引く ✨";
+r.scrollIntoView({ behavior: "smooth", block: "center"});
+});
+
 </script>
 
 </body>
