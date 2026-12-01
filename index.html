@@ -160,7 +160,13 @@
 .rel-pill.on{background:var(--purple); color:#fff; border-color:var(--purple); font-weight:700;}
 .name-input{width:100%; font-size:16px; padding:11px; border:2px solid var(--gold); border-radius:10px; background:#fff; font-family:inherit; color:var(--ink); margin-bottom:10px;}
 .who-title{text-align:center; color:var(--purple); font-weight:700; margin:16px 0 8px; font-size:15px;}
- footer{text-align:center; color:#b3a06e; font-size:12px; margin-top:26px; line-height:1.7;}
+ .menu-btn{font-size:18px; padding:17px 10px; margin-top:14px; color:#fff; width:100%; border:none; cursor:pointer; border-radius:999px; font-family:inherit; font-weight:700; text-align:center; display:block;}
+  .menu-btn.gold{background:linear-gradient(180deg,#D9B45B,#C69E3E); box-shadow:0 4px 0 #9A7A24;}
+  .menu-btn.purple{background:var(--purple); box-shadow:0 4px 0 #241239;}
+  .menu-btn.pink{background:linear-gradient(180deg,#E58BB1,#CE82A0); box-shadow:0 4px 0 #A85D7C;}
+  .menu-btn:active{transform:translateY(2px); box-shadow:none;}
+  .menu-desc{text-align:center; font-size:12.5px; color:var(--brown); margin:7px 0 2px; line-height:1.65;}
+  footer{text-align:center; color:#b3a06e; font-size:12px; margin-top:26px; line-height:1.7;}
   .hidden{display:none;}
   .hero-img{width:100%; height:auto; display:block; border-radius:16px;}
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
@@ -177,13 +183,32 @@
       <p class="app-sub">✨ 神様占い ✨<br>44柱の神様が、今日のあなたを応援します</p>
     </header>
     <div class="card-frame">
+      <p class="lead">今日はどの神様に会いに行く？<br>好きな入り口を選んでね。</p>
+      <button class="menu-btn gold" id="btn-to-draw">🎴 今日の1枚</button>
+      <p class="menu-desc">おまかせ引きとジャンル引きで、<br>今日の神様を1枚引く</p>
+      <button class="menu-btn purple" id="btn-to-guardian">🎂 私の守り神様</button>
+      <p class="menu-desc">生年月日から、ずっと応援してくれる<br>守り神を調べる</p>
+      <button class="menu-btn pink" id="btn-to-match">💞 相性占い</button>
+      <p class="menu-desc">ふたりの守り神で相性を診断する<br>アプリ限定のたっぷりメッセージ</p>
+    </div>
+  </section>
+
+  <section id="screen-drawmenu" class="hidden">
+    <div class="card-frame">
       <p class="lead">心の中で「今日の応援をお願いします」と思って、<br>カードを引いてみてね。</p>
       <button class="btn btn-main" id="btn-random">✨ おまかせで1枚引く</button>
       <p class="genre-title">ジャンルを選んで引く</p>
       <div class="genre-grid" id="genre-grid"></div>
       <p class="note">おまかせは44柱の中から、<br>ジャンル引きは選んだジャンルの神様の中から出てくるよ。<br>おまかせでは、まれにシークレットカードが出るかも…？✨</p>
-      <div class="guardian-box">
-        <p class="genre-title">🎂 あなたの守り神</p>
+      <div class="btn-row">
+        <button class="btn btn-sub" id="btn-drawmenu-back">← 表紙にもどる</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-guardian" class="hidden">
+    <div class="card-frame">
+      <p class="genre-title">🎂 あなたの守り神</p>
         <p class="lead">生年月日から出す「あなたの数字」で、<br>ずっと応援してくれる守り神が分かるよ。</p>
         <div class="bd-row">
           <select id="bd-y" aria-label="生まれた年"></select><span>年</span>
@@ -192,13 +217,10 @@
         </div>
         <button class="btn btn-guardian" id="btn-guardian">守り神を調べる</button>
         <p class="note">生年月日は計算にだけ使って、保存はしないよ。</p>
+      <div class="btn-row">
+        <button class="btn btn-sub" id="btn-guardian-back">← 表紙にもどる</button>
       </div>
     </div>
- <div class="card-frame">
-<p class="genre-title">💞 ふたりの相性占い</p>
-<p class="lead">アプリ限定の相性占いだよ。<br>ふたりの誕生日から守り神を出して、<br>相性とメッセージをたっぷりお届けします。</p>
-<button class="btn btn-guardian" id="btn-to-match">相性を占う</button>
-</div>
   </section>
 
   <!-- 引いているところ -->
@@ -240,7 +262,7 @@
     </div>
     <div class="btn-row">
       <button class="btn btn-main" id="btn-again">もう一度引く</button>
-      <button class="btn btn-sub" id="btn-home">ジャンルを選び直す</button>
+      <button class="btn btn-sub" id="btn-home">表紙にもどる</button>
     </div>
   </section>
 
@@ -273,6 +295,9 @@
 </div>
 <button class="btn btn-main" id="btn-match-go">相性を占う ✨</button>
 <p class="note">生年月日は計算にだけ使って、保存はしないよ。</p>
+      <div class="btn-row">
+        <button class="btn btn-sub" id="btn-match-back">← 表紙にもどる</button>
+      </div>
 </div>
 
 <div class="card-frame hidden" id="match-result">
@@ -314,7 +339,7 @@
 </div>
 <div class="btn-row">
 <button class="btn btn-sub" id="btn-match-again">条件を変えて占う</button>
-<button class="btn btn-sub" id="btn-match-home">ホームへ戻る</button>
+<button class="btn btn-sub" id="btn-match-home">表紙にもどる</button>
 </div>
 </div>
 </section>
@@ -325,7 +350,7 @@
 <script src="data.js"></script>
 <script>
   const $ = id => document.getElementById(id);
-  const screens = { home: $("screen-home"), draw: $("screen-draw"), result: $("screen-result"), match: $("screen-match")};
+  const screens = { home: $("screen-home"), draw: $("screen-draw"), result: $("screen-result"), match: $("screen-match"), drawmenu: $("screen-drawmenu"), guardian: $("screen-guardian") };
   function show(name){
     for (const k in screens) screens[k].classList.toggle("hidden", k !== name);
     window.scrollTo({ top: 0 });
@@ -528,6 +553,11 @@ $("m-advice").textContent = PAIR_CLOSING[matchRel][pair.mark];
 $("match-result").classList.remove("hidden");
 setTimeout(() => $("match-result").scrollIntoView({ behavior: "smooth", block: "start"}), 60);
 });
+  $("btn-to-draw").addEventListener("click", () => show("drawmenu"));
+  $("btn-to-guardian").addEventListener("click", () => show("guardian"));
+  $("btn-drawmenu-back").addEventListener("click", () => show("home"));
+  $("btn-guardian-back").addEventListener("click", () => show("home"));
+  $("btn-match-back").addEventListener("click", () => show("home"));
   // プレビュー用: ?god=番号 でその神様の結果を直接表示
   const q = new URLSearchParams(location.search).get("god");
   if (q) { const g = GODS.find(x => x.num === Number(q)); if (g) showResult(g); }
